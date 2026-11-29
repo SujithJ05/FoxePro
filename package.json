@@ -17,7 +17,7 @@
     "remixicon": "^4.8.0",
     "tailwindcss": "^4.1.18",
     "three": "^0.182.0",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
