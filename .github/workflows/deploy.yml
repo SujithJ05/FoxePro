@@ -4,6 +4,9 @@ on:
   push:
     branches: [ main ]
   workflow_dispatch:
+  # Rebuilds the site every 6 hours so Instagram follower counts stay current.
+  schedule:
+    - cron: '0 */6 * * *'
 
 permissions:
   contents: read
@@ -22,6 +25,12 @@ jobs:
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v4
+      - name: Refresh Instagram follower counts
+        # Skips itself when the secrets are not set, and keeps old data if Instagram is unreachable.
+        run: node scripts/update-instagram.mjs
+        env:
+          INSTAGRAM_BUSINESS_ID: ${{ secrets.INSTAGRAM_BUSINESS_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
       - name: Install, build, and upload your site
         uses: withastro/action@v3
 
