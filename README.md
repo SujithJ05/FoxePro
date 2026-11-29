@@ -14,7 +14,7 @@ npm run preview
 
 ## Custom domain
 
-The live site is [foxepro.com](https://foxepro.com). `public/CNAME` already contains that domain, and a push to `main` builds and publishes the site.
+A push to `main` publishes the site for [foxepro.com](https://foxepro.com), with files served from the domain root. `public/CNAME` already contains that domain. The domain shows the site after the registrar records below replace the parking page.
 
 At the domain registrar, remove the parking records and add:
 

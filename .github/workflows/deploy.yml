@@ -18,7 +18,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      SITE: ${{ vars.SITE || 'https://sujithj05.github.io' }}
+      SITE: ${{ vars.SITE || 'https://foxepro.com' }}
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v4

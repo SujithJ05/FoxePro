@@ -39,11 +39,12 @@ const videos = [
             ))}
           </div>
         </div>
-        <div class="overflow-hidden rounded-2xl border border-gray-200 bg-gray-950 shadow-lg">
-          <video muted loop playsinline autoplay class="aspect-video w-full object-cover">
-            <source src={`${base}/assets/input_file_0.mp4`} type="video/mp4" />
-          </video>
-        </div>
+        <button type="button" class="video-trigger flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-2xl border border-gray-200 bg-gray-950 text-white shadow-lg" data-video-src={videos[0].src}>
+          <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white text-gray-950">
+            <i class="ri-play-fill text-3xl"></i>
+          </span>
+          <span class="text-sm font-semibold">Play a sample</span>
+        </button>
       </div>
 
       <div class="text-center mb-12">
@@ -54,15 +55,11 @@ const videos = [
       <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {videos.map((video) => (
           <figure class="overflow-hidden rounded-2xl border border-gray-200 bg-white">
-            <video
-              muted
-              playsinline
-              preload="metadata"
-              class="video-trigger aspect-video w-full cursor-pointer bg-gray-950 object-cover"
-              data-video-src={video.src}
-            >
-              <source src={`${video.src}#t=0.1`} type="video/mp4" />
-            </video>
+            <button type="button" class="video-trigger flex aspect-video w-full flex-col items-center justify-center gap-2 bg-gray-950 text-white" data-video-src={video.src} aria-label={`Play ${video.title}`}>
+              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white/15">
+                <i class="ri-play-fill text-2xl"></i>
+              </span>
+            </button>
             <figcaption class="px-4 py-3">
               <h3 class="text-sm font-semibold text-gray-900">{video.title}</h3>
               <p class="mt-1 text-sm text-gray-500">{video.desc}</p>
@@ -76,32 +73,27 @@ const videos = [
   <!-- Video Modal -->
   <div id="video-modal" class="fixed inset-0 bg-gray-950/95 backdrop-blur-2xl flex items-center justify-center p-4 z-[100] hidden">
     <div class="relative w-full max-w-4xl aspect-video rounded-3xl overflow-hidden shadow-2xl border border-white/10">
-      <video id="modal-video" controls autoplay class="w-full h-full bg-black"></video>
+      <video id="modal-video" controls preload="none" class="w-full h-full bg-black"></video>
       <button id="close-modal" class="absolute top-4 right-4 w-10 h-10 bg-white text-gray-900 rounded-full flex items-center justify-center text-xl hover:scale-110 transition-transform z-[110] font-black">&times;</button>
     </div>
   </div>
 
 <script>
-    import { gsap } from 'gsap';
-    import { ScrollTrigger } from 'gsap/ScrollTrigger';
-    
-    gsap.registerPlugin(ScrollTrigger);
-
     function initVideoPage() {
       const modal = document.getElementById("video-modal");
       const modalVideo = document.getElementById("modal-video") as HTMLVideoElement;
       const closeBtn = document.getElementById("close-modal");
       const triggers = document.querySelectorAll(".video-trigger");
 
-      if (!modal || !modalVideo) return;
+      if (!modal || !modalVideo || modal.dataset.bound) return;
+      modal.dataset.bound = "true";
 
       triggers.forEach(t => {
         (t as HTMLElement).onclick = () => {
           const src = (t as HTMLElement).dataset.videoSrc;
           if (src) {
             modalVideo.src = src;
-            modalVideo.load();
-            modalVideo.play().catch(e => console.error("Video play failed:", e));
+            modalVideo.play().catch(() => {});
             modal.classList.remove("hidden");
             document.body.style.overflow = "hidden";
           }
@@ -112,16 +104,13 @@ const videos = [
         closeBtn.onclick = () => {
           modal.classList.add("hidden");
           modalVideo.pause();
-          modalVideo.src = "";
+          modalVideo.removeAttribute("src");
+          modalVideo.load();
           document.body.style.overflow = "";
         };
       }
-
-      gsap.from(".video-card", {
-        scrollTrigger: { trigger: ".grid", start: "top 85%" },
-        y: 30, opacity: 0, duration: 0.6, stagger: 0.1
-      });
     }
+    initVideoPage();
     document.addEventListener('astro:page-load', initVideoPage);
   </script>
 </BaseLayout>
