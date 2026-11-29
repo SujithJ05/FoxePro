@@ -1,33 +1,26 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ServiceHero from '../components/ServiceHero.astro';
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+import WorkHeader from '../components/WorkHeader.astro';
 import SampleGallery from '../components/SampleGallery.astro';
+import { getSamples } from '../lib/samples';
+
+const count = getSamples('website-designing').length;
+const chips = [
+  { icon: 'ri-smartphone-line', label: 'Responsive' },
+  { icon: 'ri-flashlight-line', label: 'Fast loading' },
+  { icon: 'ri-user-star-line', label: 'User centric' },
+];
 ---
 
-<BaseLayout title="Website Design | FoxePro">
-  <ServiceHero 
-    badge="Digital Experience"
-    title="Website Designing Services"
-    subtitle="Conversion-optimized web experiences built for high-performance startups."
-  />
-
-  <section class="service-page py-20 bg-white dark:bg-gray-950 transition-colors duration-500">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
-        {[
-          { i: "ri-responsive-line", t: "Responsive", c: "text-primary" },
-          { i: "ri-flashlight-line", t: "Fast Loading", c: "text-secondary" },
-          { i: "ri-user-star-line", t: "User Centric", c: "text-rose-500" }
-        ].map(item => (
-          <div class="p-8 bg-gray-50 rounded-3xl border border-gray-100 flex flex-col items-center text-center">
-            <i class={`${item.i} text-3xl ${item.c} mb-4`}></i>
-            <h3 class="text-xl font-black text-gray-900">{item.t}</h3>
-          </div>
-        ))}
-      </div>
-
-      <SampleGallery service="website-designing" heading="Site samples" intro="Open a preview of sites we have designed." />
-    </div>
-  </section>
-
-</BaseLayout>
+<ServiceLayout
+  title="Website Design | FoxePro"
+  badge="Digital Experience"
+  heading="Website Designing"
+  subtitle="Fast, responsive sites built to turn visitors into customers."
+  chips={chips}
+  ctaHeading="Want a site like these?"
+  current="/website-designing"
+>
+  <WorkHeader title="Selected sites" intro="Live previews. Open one to explore the full site." count={count ? `${count} sites` : undefined} />
+  <SampleGallery service="website-designing" />
+</ServiceLayout>

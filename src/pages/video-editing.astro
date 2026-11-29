@@ -1,54 +1,27 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ServiceHero from '../components/ServiceHero.astro';
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+import WorkHeader from '../components/WorkHeader.astro';
 import SampleGallery from '../components/SampleGallery.astro';
 import { getSamples } from '../lib/samples';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const featured = getSamples('video-editing').find((sample) => sample.video);
+const count = getSamples('video-editing').length;
+const chips = [
+  { icon: 'ri-scissors-cut-line', label: 'Precision cuts' },
+  { icon: 'ri-palette-line', label: 'Color grading' },
+  { icon: 'ri-mic-line', label: 'Audio polish' },
+  { icon: 'ri-magic-line', label: 'Motion graphics' },
+];
 ---
 
-<BaseLayout title="Video Editing | FoxePro">
-  <ServiceHero 
-    badge="Cinematic Craft"
-    title="Video Editing Services"
-    subtitle="High-impact post-production that transforms raw footage into professional visual stories."
-  />
-
-  <section class="service-page py-20 bg-white dark:bg-gray-950 transition-colors duration-500">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
-        <div>
-          <h2 class="text-3xl md:text-5xl font-black text-gray-900 mb-6">Production Quality</h2>
-          <p class="text-lg text-gray-600 leading-relaxed font-medium mb-10">
-            We handle everything from precision cuts to advanced color correction, ensuring your brand message is delivered with cinematic clarity.
-          </p>
-          <div class="grid grid-cols-2 gap-4">
-            {[
-              { i: "ri-scissors-cut-fill", t: "Precision Cuts" },
-              { i: "ri-palette-fill", t: "Color Grading" },
-              { i: "ri-mic-fill", t: "Audio Polish" },
-              { i: "ri-magic-fill", t: "Motion Graphics" }
-            ].map(item => (
-              <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 flex flex-col items-center text-center">
-                <i class={`${item.i} text-2xl text-primary mb-3`}></i>
-                <span class="font-bold text-gray-800 text-sm">{item.t}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        {featured?.video && (
-          <button type="button" class="sample-video-trigger flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-2xl border border-gray-200 bg-gray-950 text-white shadow-lg" data-video-src={`${base}${featured.video}`}>
-            <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white text-gray-950">
-              <i class="ri-play-fill text-3xl"></i>
-            </span>
-            <span class="text-sm font-semibold">Play {featured.title}</span>
-          </button>
-        )}
-      </div>
-
-      <SampleGallery service="video-editing" heading="Editing portfolio" intro="Watch our latest work in action." aspect="video" />
-    </div>
-  </section>
-
-</BaseLayout>
+<ServiceLayout
+  title="Video Editing | FoxePro"
+  badge="Cinematic Craft"
+  heading="Video Editing"
+  subtitle="Short-form edits built to hold attention from the first frame."
+  chips={chips}
+  ctaHeading="Have footage that deserves this treatment?"
+  current="/video-editing"
+>
+  <WorkHeader title="Selected edits" intro="Hover to preview. Tap to watch with sound." count={count ? `${count} videos` : undefined} />
+  <SampleGallery service="video-editing" />
+</ServiceLayout>

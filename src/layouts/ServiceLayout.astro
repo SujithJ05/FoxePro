@@ -1,0 +1,67 @@
+---
+/**
+ * Shared frame for every service page: compact hero, the work, then one closing block with a
+ * call to action and links to the other services. Put the portfolio in the default slot.
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import ServiceHero from '../components/ServiceHero.astro';
+
+interface Props {
+  /** Browser tab title, for example "Video Editing | FoxePro". */
+  title: string;
+  description?: string;
+  badge: string;
+  heading: string;
+  subtitle: string;
+  chips?: Array<{ icon: string; label: string }>;
+  ctaHeading?: string;
+  /** This page's own route, so it is left out of the "more services" links. */
+  current: string;
+  /** Set to false for a page with no work to show yet, so there is no "See the work" button. */
+  actions?: boolean;
+}
+
+const { title, description, badge, heading, subtitle, chips, ctaHeading = 'Want work like this for your brand?', current, actions = true } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const others = (await getCollection('services'))
+  .filter((service) => service.data.href !== current)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title={title} description={description}>
+  <ServiceHero badge={badge} title={heading} subtitle={subtitle} chips={chips} actions={actions} />
+
+  <section id="work" class="service-page scroll-mt-20 bg-white py-12 transition-colors duration-500 md:py-16 dark:bg-gray-950">
+    <div class="mx-auto max-w-7xl px-6">
+      <slot />
+    </div>
+  </section>
+
+  <section class="border-t border-gray-100 bg-gray-50 py-16 transition-colors duration-500 dark:border-gray-800 dark:bg-gray-900/40">
+    <div class="mx-auto max-w-5xl px-6 text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-gray-900 md:text-4xl dark:text-white">{ctaHeading}</h2>
+      <p class="mx-auto mt-3 max-w-xl text-base text-gray-500 dark:text-gray-400">Tell us about your project and we will reply with timing and next steps.</p>
+      <a href={`${import.meta.env.BASE_URL}#contact`} class="mt-7 inline-block rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-colors hover:bg-blue-700">
+        Start a project
+      </a>
+
+      <div class="mt-14 border-t border-gray-200 pt-8 dark:border-gray-800">
+        <p class="mb-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-500 dark:text-gray-400">More of our work</p>
+        <ul class="flex flex-wrap justify-center gap-2">
+          {others.map((service) => (
+            <li>
+              <a
+                href={`${base}${service.data.href}`}
+                class="flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 transition-colors hover:border-primary/40 hover:text-primary dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300"
+              >
+                <i class={`${service.data.icon} ${service.data.iconColor}`}></i>
+                {service.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

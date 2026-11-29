@@ -1,43 +1,25 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ServiceHero from '../components/ServiceHero.astro';
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+import WorkHeader from '../components/WorkHeader.astro';
 import SampleGallery from '../components/SampleGallery.astro';
+
+const chips = [
+  { icon: 'ri-clapperboard-line', label: 'Promotional videos' },
+  { icon: 'ri-file-text-line', label: 'Explainer scripts' },
+  { icon: 'ri-quill-pen-line', label: 'Ad copywriting' },
+  { icon: 'ri-slideshow-line', label: 'Storyboarding' },
+];
 ---
 
-<BaseLayout title="Script Writing | FoxePro">
-  <ServiceHero 
-    badge="Impactful Copy"
-    title="Script Writing Services"
-    subtitle="Strategic narratives designed to engage your audience and build lasting brand authority."
-  />
-
-  <section class="service-page py-20 bg-white dark:bg-gray-950 transition-colors duration-500">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-24 items-center">
-        <div>
-          <h2 class="text-3xl md:text-5xl font-black text-gray-900 mb-6">Strategic Narratives</h2>
-          <p class="text-lg text-gray-600 leading-relaxed font-medium mb-10">
-            A strong script is the foundation of every viral video. We focus on understanding your core message to write narratives that resonate.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {["Promotional Videos", "Explainer Scripts", "Ad Copywriting", "Storyboarding"].map(item => (
-              <div class="flex items-center space-x-3 p-4 bg-gray-50 rounded-2xl border border-gray-100">
-                <i class="ri-checkbox-circle-fill text-primary"></i>
-                <span class="font-bold text-gray-700 text-sm">{item}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div class="bg-primary/5 p-10 rounded-[3rem] border border-primary/10 text-center">
-          <i class="ri-double-quotes-l text-5xl text-primary/20 mb-6 block"></i>
-          <p class="text-2xl font-black text-gray-800 leading-tight italic">
-            "Words have the power to transform a brand's vision into a movement."
-          </p>
-        </div>
-      </div>
-
-      <SampleGallery service="script-writing" heading="Script samples" intro="Read the words, then play the finished piece." />
-    </div>
-  </section>
-
-</BaseLayout>
+<ServiceLayout
+  title="Script Writing | FoxePro"
+  badge="Impactful Copy"
+  heading="Script Writing"
+  subtitle="Scripts that turn a core message into a video people finish watching."
+  chips={chips}
+  ctaHeading="Need a script that sells?"
+  current="/script-writing"
+>
+  <WorkHeader title="Script to screen" intro="Read the words, then watch the finished video." />
+  <SampleGallery service="script-writing" />
+</ServiceLayout>

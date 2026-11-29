@@ -1,56 +1,27 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ServiceHero from '../components/ServiceHero.astro';
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+import WorkHeader from '../components/WorkHeader.astro';
 import SampleGallery from '../components/SampleGallery.astro';
 import { getSamples } from '../lib/samples';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const featured = getSamples('graphic-designing').find((sample) => sample.image);
+const count = getSamples('graphic-designing').length;
+const chips = [
+  { icon: 'ri-shapes-line', label: 'Logos & branding' },
+  { icon: 'ri-share-line', label: 'Social media' },
+  { icon: 'ri-youtube-line', label: 'Thumbnails' },
+  { icon: 'ri-advertisement-line', label: 'Marketing assets' },
+];
 ---
 
-<BaseLayout title="Graphic Designing | FoxePro">
-  <ServiceHero 
-    badge="Visual Excellence"
-    title="Graphic Designing Services"
-    subtitle="Elevate your brand with custom visuals designed to capture attention and communicate your unique identity."
-  />
-
-  <section class="service-page py-20 bg-white dark:bg-gray-950 transition-colors duration-500">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
-        <div>
-          <h2 class="text-3xl md:text-5xl font-black text-gray-900 mb-6">Our Design Philosophy</h2>
-          <p class="text-lg text-gray-600 leading-relaxed font-medium mb-8">
-            Good design is more than just aesthetics; it's about effective communication. We work closely with you to understand your vision and goals, translating them into compelling visuals.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {["Logos & Branding", "Social Media", "Thumbnails", "Marketing Assets"].map(item => (
-              <div class="flex items-center space-x-3 p-4 bg-gray-50 rounded-2xl border border-gray-100">
-                <i class="ri-checkbox-circle-fill text-primary"></i>
-                <span class="font-bold text-gray-700">{item}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        {featured?.image && (
-          <div class="relative group">
-            <div class="absolute inset-0 bg-primary/10 blur-3xl rounded-full group-hover:bg-primary/20 transition-all"></div>
-            <img src={`${base}${featured.image}`} alt={featured.title} class="relative rounded-3xl shadow-2xl border border-gray-100 max-h-[400px] w-full object-cover" />
-          </div>
-        )}
-      </div>
-
-      <SampleGallery service="graphic-designing" heading="Portfolio samples" intro="A glimpse into our visual storytelling capabilities." />
-    </div>
-  </section>
-
-  <section class="py-20 bg-gray-50 border-t border-gray-100">
-    <div class="max-w-4xl mx-auto px-6 text-center">
-      <h2 class="text-3xl md:text-5xl font-black text-gray-900 mb-8">Ready to visualize your brand?</h2>
-      <a href={`${import.meta.env.BASE_URL}#contact`} class="inline-block rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-colors hover:bg-blue-700">
-        Start a project
-      </a>
-    </div>
-  </section>
-
-</BaseLayout>
+<ServiceLayout
+  title="Graphic Designing | FoxePro"
+  badge="Visual Excellence"
+  heading="Graphic Designing"
+  subtitle="Logos, identities and thumbnails designed to be recognised at a glance."
+  chips={chips}
+  ctaHeading="Ready to visualize your brand?"
+  current="/graphic-designing"
+>
+  <WorkHeader title="Selected designs" intro="Tap any piece to see it full size." count={count ? `${count} projects` : undefined} />
+  <SampleGallery service="graphic-designing" />
+</ServiceLayout>
