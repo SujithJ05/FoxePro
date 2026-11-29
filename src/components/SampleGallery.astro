@@ -1,0 +1,170 @@
+---
+import { getSamples } from '../lib/samples';
+
+interface Props {
+  service: string;
+  heading?: string;
+  intro?: string;
+  aspect?: 'video' | 'landscape' | 'portrait';
+}
+
+const { service, heading = 'Samples', intro = '', aspect = 'landscape' } = Astro.props;
+const samples = getSamples(service);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const withUrl = (src?: string) => (src ? `${base}${src}` : '');
+const scripts = samples.filter((sample) => sample.script);
+const cards = samples.filter((sample) => !sample.script);
+const frame = aspect === 'portrait' ? 'aspect-[4/5]' : aspect === 'video' ? 'aspect-video' : 'aspect-[4/3]';
+---
+
+{samples.length > 0 && (
+  <div class="sample-gallery">
+    <div class="mb-12 text-center">
+      <h2 class="mb-4 text-3xl font-black text-gray-900 md:text-5xl">{heading}</h2>
+      {intro && <p class="text-lg text-gray-500">{intro}</p>}
+    </div>
+
+    {scripts.length > 0 && (
+      <div class="mx-auto flex max-w-5xl flex-col gap-8">
+        {scripts.map((sample) => (
+          <article class="rounded-[2rem] border border-gray-100 bg-gray-50 p-6 md:p-10">
+            <div class="mb-8 text-center">
+              {sample.category && <p class="text-xs font-bold uppercase tracking-widest text-gray-500">{sample.category}</p>}
+              <h3 class="mt-2 text-2xl font-black text-gray-900 md:text-4xl">{sample.title}</h3>
+            </div>
+            <div class="flex flex-col items-start gap-8 lg:flex-row">
+              {sample.video && (
+                <div class="relative aspect-[9/16] w-full flex-shrink-0 overflow-hidden rounded-[2rem] bg-gray-900 shadow-2xl lg:w-[280px]">
+                  <video class="sample-inline-video h-full w-full object-cover" controls preload="none" data-src={withUrl(sample.video)}></video>
+                  <button type="button" class="sample-inline-play absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gray-950 text-white" aria-label={`Play ${sample.title}`}>
+                    <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white text-gray-950">
+                      <i class="ri-play-fill text-3xl"></i>
+                    </span>
+                    <span class="text-sm font-semibold">Play sample</span>
+                  </button>
+                </div>
+              )}
+              <div class="custom-scrollbar h-[500px] w-full flex-grow overflow-y-auto rounded-[2rem] border border-gray-100 bg-white p-8 shadow-sm md:p-12">
+                <pre class="whitespace-pre-wrap font-sans text-sm leading-relaxed text-gray-600 md:text-base">{sample.script}</pre>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+
+    {cards.length > 0 && (
+      <div
+        class:list={['mx-auto grid gap-5', cards.length === 1 && 'max-w-md', cards.length === 2 && 'max-w-4xl']}
+        style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));"
+      >
+        {cards.map((sample) => (
+          <article class="overflow-hidden rounded-2xl border border-gray-200 bg-white">
+            {sample.preview ? (
+              <img src={withUrl(sample.image)} alt={sample.title} class="aspect-video w-full object-cover" />
+            ) : sample.video ? (
+              <button type="button" class="sample-video-trigger flex aspect-video w-full flex-col items-center justify-center gap-2 bg-gray-950 text-white" data-video-src={withUrl(sample.video)} aria-label={`Play ${sample.title}`}>
+                <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white/15">
+                  <i class="ri-play-fill text-2xl"></i>
+                </span>
+              </button>
+            ) : (
+              <img src={withUrl(sample.image)} alt={sample.title} class:list={[frame, 'w-full object-cover', aspect === 'portrait' && 'object-top']} />
+            )}
+            <div class="px-4 py-3">
+              {sample.category && <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">{sample.category}</p>}
+              <h3 class="mt-1 text-sm font-semibold text-gray-900">{sample.title}</h3>
+              {sample.description && <p class="mt-1 text-sm text-gray-500">{sample.description}</p>}
+              {sample.preview && (
+                <button type="button" class="sample-site-trigger mt-4 w-full rounded-xl bg-gray-900 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary" data-src={withUrl(`/samples/${service}/${sample.preview}`)}>
+                  Launch preview
+                </button>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+
+    <div id="sample-video-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-gray-950/95 p-4 backdrop-blur-2xl flex">
+      <div class="relative aspect-video w-full max-w-4xl overflow-hidden rounded-3xl border border-white/10 bg-black shadow-2xl">
+        <video id="sample-modal-video" controls preload="none" class="h-full w-full bg-black"></video>
+        <button id="sample-close-video" type="button" class="absolute right-4 top-4 z-[110] flex h-10 w-10 items-center justify-center rounded-full bg-white text-xl font-black text-gray-900" aria-label="Close video">&times;</button>
+      </div>
+    </div>
+
+    <div id="sample-site-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-gray-950/95 p-4 backdrop-blur-2xl md:p-10">
+      <div class="relative h-full max-h-[90vh] w-full max-w-6xl overflow-hidden rounded-3xl bg-white shadow-2xl">
+        <iframe id="sample-site-frame" class="h-full w-full" src="about:blank" title="Website preview"></iframe>
+        <button id="sample-close-site" type="button" class="absolute right-4 top-4 z-[110] flex h-10 w-10 items-center justify-center rounded-full bg-gray-900 text-xl text-white" aria-label="Close preview">&times;</button>
+      </div>
+    </div>
+  </div>
+)}
+
+<style>
+  .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
+</style>
+
+<script>
+  function initSampleGallery() {
+    if (document.documentElement.dataset.samplesBound) return;
+    document.documentElement.dataset.samplesBound = 'true';
+
+    document.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      const videoModal = document.getElementById('sample-video-modal');
+      const modalVideo = document.getElementById('sample-modal-video');
+      const siteModal = document.getElementById('sample-site-modal');
+      const siteFrame = document.getElementById('sample-site-frame');
+      const videoButton = target.closest('.sample-video-trigger');
+      const inlineButton = target.closest('.sample-inline-play');
+      const siteButton = target.closest('.sample-site-trigger');
+
+      if (videoButton instanceof HTMLElement && modalVideo instanceof HTMLVideoElement && videoModal) {
+        const src = videoButton.dataset.videoSrc;
+        if (!src) return;
+        modalVideo.src = src;
+        modalVideo.play().catch(() => {});
+        videoModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      if (inlineButton instanceof HTMLButtonElement) {
+        const video = inlineButton.parentElement?.querySelector('.sample-inline-video');
+        if (!(video instanceof HTMLVideoElement) || !video.dataset.src) return;
+        video.src = video.dataset.src;
+        inlineButton.remove();
+        video.play().catch(() => {});
+      }
+
+      if (siteButton instanceof HTMLElement && siteFrame instanceof HTMLIFrameElement && siteModal) {
+        const src = siteButton.dataset.src;
+        if (!src) return;
+        siteFrame.src = src;
+        siteModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      if (target.closest('#sample-close-video') && modalVideo instanceof HTMLVideoElement && videoModal) {
+        videoModal.classList.add('hidden');
+        modalVideo.pause();
+        modalVideo.removeAttribute('src');
+        modalVideo.load();
+        document.body.style.overflow = '';
+      }
+
+      if (target.closest('#sample-close-site') && siteFrame instanceof HTMLIFrameElement && siteModal) {
+        siteModal.classList.add('hidden');
+        siteFrame.src = 'about:blank';
+        document.body.style.overflow = '';
+      }
+    });
+  }
+
+  initSampleGallery();
+  document.addEventListener('astro:page-load', initSampleGallery);
+</script>

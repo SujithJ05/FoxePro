@@ -1,13 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServiceHero from '../components/ServiceHero.astro';
+import SampleGallery from '../components/SampleGallery.astro';
+import { getSamples } from '../lib/samples';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const videos = [
-  { src: `${base}/assets/input_file_0.mp4`, title: "Hair Care Tips", desc: "Dynamic text and graphic overlays." },
-  { src: `${base}/assets/input_file_1.mp4`, title: "Dark Circles", desc: "Educational content with motion graphics." },
-  { src: `${base}/assets/input_file_2.mp4`, title: "Moringa Supplement", desc: "Explainer video for herbal products." }
-];
+const featured = getSamples('video-editing').find((sample) => sample.video);
 ---
 
 <BaseLayout title="Video Editing | FoxePro">
@@ -39,78 +37,18 @@ const videos = [
             ))}
           </div>
         </div>
-        <button type="button" class="video-trigger flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-2xl border border-gray-200 bg-gray-950 text-white shadow-lg" data-video-src={videos[0].src}>
-          <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white text-gray-950">
-            <i class="ri-play-fill text-3xl"></i>
-          </span>
-          <span class="text-sm font-semibold">Play a sample</span>
-        </button>
+        {featured?.video && (
+          <button type="button" class="sample-video-trigger flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-2xl border border-gray-200 bg-gray-950 text-white shadow-lg" data-video-src={`${base}${featured.video}`}>
+            <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white text-gray-950">
+              <i class="ri-play-fill text-3xl"></i>
+            </span>
+            <span class="text-sm font-semibold">Play {featured.title}</span>
+          </button>
+        )}
       </div>
 
-      <div class="text-center mb-12">
-        <h2 class="text-3xl md:text-5xl font-black text-gray-900 mb-4">Editing Portfolio</h2>
-        <p class="text-lg text-gray-500">Watch our latest work in action.</p>
-      </div>
-
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {videos.map((video) => (
-          <figure class="overflow-hidden rounded-2xl border border-gray-200 bg-white">
-            <button type="button" class="video-trigger flex aspect-video w-full flex-col items-center justify-center gap-2 bg-gray-950 text-white" data-video-src={video.src} aria-label={`Play ${video.title}`}>
-              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white/15">
-                <i class="ri-play-fill text-2xl"></i>
-              </span>
-            </button>
-            <figcaption class="px-4 py-3">
-              <h3 class="text-sm font-semibold text-gray-900">{video.title}</h3>
-              <p class="mt-1 text-sm text-gray-500">{video.desc}</p>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
+      <SampleGallery service="video-editing" heading="Editing portfolio" intro="Watch our latest work in action." aspect="video" />
     </div>
   </section>
 
-  <!-- Video Modal -->
-  <div id="video-modal" class="fixed inset-0 bg-gray-950/95 backdrop-blur-2xl flex items-center justify-center p-4 z-[100] hidden">
-    <div class="relative w-full max-w-4xl aspect-video rounded-3xl overflow-hidden shadow-2xl border border-white/10">
-      <video id="modal-video" controls preload="none" class="w-full h-full bg-black"></video>
-      <button id="close-modal" class="absolute top-4 right-4 w-10 h-10 bg-white text-gray-900 rounded-full flex items-center justify-center text-xl hover:scale-110 transition-transform z-[110] font-black">&times;</button>
-    </div>
-  </div>
-
-<script>
-    function initVideoPage() {
-      const modal = document.getElementById("video-modal");
-      const modalVideo = document.getElementById("modal-video") as HTMLVideoElement;
-      const closeBtn = document.getElementById("close-modal");
-      const triggers = document.querySelectorAll(".video-trigger");
-
-      if (!modal || !modalVideo || modal.dataset.bound) return;
-      modal.dataset.bound = "true";
-
-      triggers.forEach(t => {
-        (t as HTMLElement).onclick = () => {
-          const src = (t as HTMLElement).dataset.videoSrc;
-          if (src) {
-            modalVideo.src = src;
-            modalVideo.play().catch(() => {});
-            modal.classList.remove("hidden");
-            document.body.style.overflow = "hidden";
-          }
-        };
-      });
-
-      if (closeBtn) {
-        closeBtn.onclick = () => {
-          modal.classList.add("hidden");
-          modalVideo.pause();
-          modalVideo.removeAttribute("src");
-          modalVideo.load();
-          document.body.style.overflow = "";
-        };
-      }
-    }
-    initVideoPage();
-    document.addEventListener('astro:page-load', initVideoPage);
-  </script>
 </BaseLayout>

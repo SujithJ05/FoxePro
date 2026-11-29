@@ -1,22 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServiceHero from '../components/ServiceHero.astro';
-import { Image } from 'astro:assets';
+import SampleGallery from '../components/SampleGallery.astro';
+import { getSamples } from '../lib/samples';
 
-// Import portfolio images
-import img1 from '../assets/input_file_0.jpeg';
-import img2 from '../assets/input_file_1.jpeg';
-import img3 from '../assets/input_file_2.jpeg';
-import img4 from '../assets/input_file_3.jpeg';
-import img5 from '../assets/input_file_4.jpeg';
-
-const portfolio = [
-  { img: img1, title: "Bindu Glam Artistry", category: "Logo Design" },
-  { img: img2, title: "Prasanna Makeover", category: "Branding" },
-  { img: img3, title: "Tharusha Healthy", category: "Visual Identity" },
-  { img: img4, title: "YouTube Budget Sneakers", category: "Thumbnail Design" },
-  { img: img5, title: "Akshara Pramanika", category: "Logo Design" }
-];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const featured = getSamples('graphic-designing').find((sample) => sample.image);
 ---
 
 <BaseLayout title="Graphic Designing | FoxePro">
@@ -43,36 +32,15 @@ const portfolio = [
             ))}
           </div>
         </div>
-        <div class="relative group">
-          <div class="absolute inset-0 bg-primary/10 blur-3xl rounded-full group-hover:bg-primary/20 transition-all"></div>
-          <Image src={img1} alt="Philosophy" class="relative rounded-3xl shadow-2xl border border-gray-100 max-h-[400px] w-full object-cover" />
-        </div>
+        {featured?.image && (
+          <div class="relative group">
+            <div class="absolute inset-0 bg-primary/10 blur-3xl rounded-full group-hover:bg-primary/20 transition-all"></div>
+            <img src={`${base}${featured.image}`} alt={featured.title} class="relative rounded-3xl shadow-2xl border border-gray-100 max-h-[400px] w-full object-cover" />
+          </div>
+        )}
       </div>
 
-      <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-5xl font-black text-gray-900 mb-4">Portfolio Samples</h2>
-        <p class="text-lg text-gray-500">A glimpse into our visual storytelling capabilities.</p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {portfolio.map((item) => (
-          <figure class="portfolio-card overflow-hidden rounded-2xl border border-gray-100 bg-white">
-            <div class="aspect-[4/3] overflow-hidden bg-gray-50">
-              <Image
-                src={item.img}
-                alt={item.title}
-                width={600}
-                height={450}
-                class="h-full w-full object-cover"
-              />
-            </div>
-            <figcaption class="px-4 py-3">
-              <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">{item.category}</p>
-              <h3 class="mt-1 text-sm font-semibold text-gray-900">{item.title}</h3>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
+      <SampleGallery service="graphic-designing" heading="Portfolio samples" intro="A glimpse into our visual storytelling capabilities." />
     </div>
   </section>
 
@@ -85,18 +53,4 @@ const portfolio = [
     </div>
   </section>
 
-<script>
-    import { gsap } from 'gsap';
-    import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    function initGraphicAnimations() {
-      gsap.from(".portfolio-card", {
-        scrollTrigger: { trigger: ".grid", start: "top 85%" },
-        y: 40, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power2.out"
-      });
-    }
-    document.addEventListener('astro:page-load', initGraphicAnimations);
-  </script>
 </BaseLayout>

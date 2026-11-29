@@ -1,17 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServiceHero from '../components/ServiceHero.astro';
-import { Image } from 'astro:assets';
-
-import img1 from '../assets/smm_bindutoonfun_profile.jpg';
-import img2 from '../assets/smm_pocketfilm_profile.jpg';
-import img3 from '../assets/smm_men.jpg';
-
-const profiles = [
-  { img: img1, name: "BinduToonFun", desc: "Daily Anime Comedy" },
-  { img: img2, name: "Pocket Film Factory", desc: "Video Editing Tips" },
-  { img: img3, name: "Men Cyclopedia Skin", desc: "Grooming & Skincare" }
-];
+import SampleGallery from '../components/SampleGallery.astro';
 ---
 
 <BaseLayout title="Social Media | FoxePro">
@@ -52,24 +42,7 @@ const profiles = [
         </div>
       </div>
 
-      <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-5xl font-black text-gray-900 mb-4">Managed Profiles</h2>
-        <p class="text-lg text-gray-500">Real-world examples of communities we scale.</p>
-      </div>
-
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {profiles.map(profile => (
-          <article class="overflow-hidden rounded-2xl border border-gray-100 bg-white">
-            <div class="aspect-[4/5] overflow-hidden bg-gray-50">
-              <Image src={profile.img} alt={profile.name} width={400} height={500} class="h-full w-full object-cover object-top" />
-            </div>
-            <div class="px-4 py-3">
-              <h3 class="text-sm font-semibold text-gray-900">{profile.name}</h3>
-              <p class="mt-1 text-sm text-gray-500">{profile.desc}</p>
-            </div>
-          </article>
-        ))}
-      </div>
+      <SampleGallery service="social-media-management" heading="Managed profiles" intro="Real-world examples of communities we scale." aspect="portrait" />
     </div>
   </section>
 </BaseLayout>

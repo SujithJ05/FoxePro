@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServiceHero from '../components/ServiceHero.astro';
-
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+import SampleGallery from '../components/SampleGallery.astro';
 ---
 
 <BaseLayout title="Script Writing | FoxePro">
@@ -37,75 +36,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </div>
       </div>
 
-      <div class="max-w-5xl mx-auto bg-gray-50 rounded-[3rem] p-8 md:p-16 border border-gray-100">
-        <div class="text-center mb-12">
-          <h3 class="text-2xl md:text-4xl font-black text-gray-900 mb-2">Featured Sample</h3>
-          <p class="text-gray-500 font-bold uppercase tracking-widest text-xs">Moringa Benefits Script</p>
-        </div>
-        
-        <div class="flex flex-col lg:flex-row gap-12 items-start">
-          <div class="relative w-full lg:w-[350px] aspect-[9/16] bg-gray-900 rounded-[2rem] overflow-hidden shadow-2xl flex-shrink-0">
-            <video id="script-video" controls preload="none" class="w-full h-full object-cover" data-src={`${base}/assets/input_file_2.mp4`}></video>
-            <button id="script-play" type="button" class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gray-950 text-white" aria-label="Play sample">
-              <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white text-gray-950">
-                <i class="ri-play-fill text-3xl"></i>
-              </span>
-              <span class="text-sm font-semibold">Play sample</span>
-            </button>
-          </div>
-          <div class="flex-grow w-full">
-            <div class="h-[500px] overflow-y-auto bg-white p-8 md:p-12 rounded-[2rem] border border-gray-100 shadow-sm custom-scrollbar">
-              <pre class="whitespace-pre-wrap font-sans text-gray-600 leading-relaxed text-sm md:text-base">
-Moringa leaves
-Nuvvu oka 30 days e moringa leaves thiskunte em avudhdho nik telsa…
-Moringa leaves ante monagaku….
-Edhi thiskunna first week nundi ni constipation thaggudhdhi..
-Immunity perugudhdhi…blood lo sugar percentage kuda thaggudhdhi..
-2nd week nundi ni skin lo aging thaggudhdhi, joint pains pothayi and memory kuda improve avudhdhi..
-3rd week ki ni cholesterol levels ni reduce cheyyaniki try chesthadhi…dhini valla heart attack risk thaggudhdhi…
-Last week  ki dhini metabolism boosting weight ni manage chesthadhi
-Vitamin d inka calcium ni bones ni strong chesthadhi..
-Total ga overall health adhiri podhdhi…
-Dhinni oka diet lekunda thinte diarrhea ochhce chance undhi…
-So dhinni yela vaadali yeppudu vaadali ani detailed ga oka pdf chesa..
-Kina moringa ani comment cheyyi pdf send chestha….
-Mi family ki kachchithanga share cheyyi yevariko okallaki use avudhdhi…
-Do follow mencyclopedia…..BYE</pre>
-            </div>
-          </div>
-        </div>
-      </div>
+      <SampleGallery service="script-writing" heading="Script samples" intro="Read the words, then play the finished piece." />
     </div>
   </section>
 
-  <style>
-    .custom-scrollbar::-webkit-scrollbar {
-      width: 6px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-track {
-      background: #f1f1f1;
-      border-radius: 10px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #3b82f6;
-      border-radius: 10px;
-    }
-  </style>
-  <script>
-    function initScriptVideo() {
-      const button = document.getElementById("script-play");
-      const video = document.getElementById("script-video");
-      if (!(button instanceof HTMLButtonElement) || !(video instanceof HTMLVideoElement) || button.dataset.bound) return;
-      button.dataset.bound = "true";
-      button.addEventListener("click", () => {
-        const src = video.dataset.src;
-        if (!src) return;
-        video.src = src;
-        button.remove();
-        video.play().catch(() => {});
-      });
-    }
-    initScriptVideo();
-    document.addEventListener("astro:page-load", initScriptVideo);
-  </script>
 </BaseLayout>
