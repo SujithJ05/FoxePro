@@ -1,14 +1,15 @@
 ---
 const stats = [
-  { value: "50+", label: "Projects Delivered" },
-  { value: "25M+", label: "Views Generated" },
-  { value: "98%", label: "Client Retention" },
-  { value: "3+", label: "Years Experience" },
+  { value: "50M+", label: "YouTube views in 28 days" },
+  { value: "16M", label: "Instagram views in 30 days" },
+  { value: "98%", label: "Client retention" },
+  { value: "50+", label: "Projects delivered" },
 ];
 ---
 
 <section class="overflow-hidden border-y border-gray-100 bg-white py-8 transition-colors duration-500 md:py-10 dark:border-gray-800 dark:bg-gray-950">
   <div class="mx-auto max-w-7xl px-6">
+    <p class="mb-6 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-400">Recent results on channels we run</p>
     <div class="grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-8">
       {stats.map((stat, index) => (
         <div class="group text-center" data-aos="fade-up" data-aos-delay={index * 100}>

@@ -3,11 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ServiceHero from '../components/ServiceHero.astro';
 ---
 
-<BaseLayout title="Google Ads | FoxePro">
+<BaseLayout title="Performance Marketing | FoxePro">
   <ServiceHero 
     badge="Growth Focused"
-    title="Google Ads Management"
-    subtitle="Strategic paid search campaigns designed to maximize ROI and convert clicks into high-value customers."
+    title="Performance Marketing"
+    subtitle="Google Ads and influencer campaigns designed to reach the right audience and turn that attention into customers."
   />
 
   <section class="service-page py-20 bg-white dark:bg-gray-950 transition-colors duration-500">
@@ -22,7 +22,8 @@ import ServiceHero from '../components/ServiceHero.astro';
             {[
               { t: "ROI Maximization", d: "Efficient allocation for highest returns." },
               { t: "Keyword Precision", d: "Targeting high-intent search terms." },
-              { t: "Landing Page Sync", d: "Aligning ads with web experiences." }
+              { t: "Landing Page Sync", d: "Aligning ads with web experiences." },
+              { t: "Influencer Campaigns", d: "Creator-led promotion alongside paid media." }
             ].map(item => (
               <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 flex items-start space-x-4">
                 <i class="ri-line-chart-line text-2xl text-primary mt-1"></i>
