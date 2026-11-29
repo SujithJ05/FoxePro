@@ -1,19 +1,11 @@
 ---
-const work = [
-  "Plix",
-  "True Hair & Skin",
-  "Funtastic",
-  "Maname",
-  "Mencyclopedia",
-  "Men's Fashion Vibes",
-];
+const names = ["Plix", "True Hair & Skin", "Funtastic", "Mencyclopedia", "Men's Fashion Vibes"];
 ---
 
-<section class="bg-white py-8 dark:bg-gray-950" aria-label="Selected work">
+<section class="bg-white py-6 dark:bg-gray-950" aria-label="Selected work">
   <div class="mx-auto max-w-7xl px-6">
-    <p class="mb-4 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-400">Selected campaigns and pages</p>
-    <ul class="flex flex-wrap items-center justify-center gap-x-2 gap-y-2">
-      {work.map((name) => (
+    <ul class="flex flex-wrap items-center justify-center gap-2">
+      {names.map((name) => (
         <li class="rounded-full border border-gray-200 px-3 py-1.5 text-sm font-semibold text-gray-700 dark:border-gray-800 dark:text-gray-300">
           {name}
         </li>

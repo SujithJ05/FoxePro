@@ -54,21 +54,23 @@ const portfolio = [
         <p class="text-lg text-gray-500">A glimpse into our visual storytelling capabilities.</p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {portfolio.map((item) => (
-          <div class="group relative overflow-hidden rounded-3xl bg-gray-50 border border-gray-100 portfolio-card aspect-[4/3]">
-            <Image 
-              src={item.img} 
-              alt={item.title}
-              width={600}
-              height={450}
-              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-gray-950/90 via-gray-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-8 text-white">
-              <span class="text-primary font-bold text-[10px] uppercase tracking-widest mb-2">{item.category}</span>
-              <h3 class="text-xl font-black">{item.title}</h3>
+          <figure class="portfolio-card overflow-hidden rounded-2xl border border-gray-100 bg-white">
+            <div class="aspect-[4/3] overflow-hidden bg-gray-50">
+              <Image
+                src={item.img}
+                alt={item.title}
+                width={600}
+                height={450}
+                class="h-full w-full object-cover"
+              />
             </div>
-          </div>
+            <figcaption class="px-4 py-3">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">{item.category}</p>
+              <h3 class="mt-1 text-sm font-semibold text-gray-900">{item.title}</h3>
+            </figcaption>
+          </figure>
         ))}
       </div>
     </div>
@@ -77,8 +79,8 @@ const portfolio = [
   <section class="py-20 bg-gray-50 border-t border-gray-100">
     <div class="max-w-4xl mx-auto px-6 text-center">
       <h2 class="text-3xl md:text-5xl font-black text-gray-900 mb-8">Ready to visualize your brand?</h2>
-      <a href={`${import.meta.env.BASE_URL}#contact`} class="inline-block bg-primary text-white px-10 py-4 rounded-2xl font-black uppercase tracking-widest text-[10px] hover:bg-blue-700 transition-all shadow-xl shadow-primary/20">
-        Start a Project
+      <a href={`${import.meta.env.BASE_URL}#contact`} class="inline-block rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-colors hover:bg-blue-700">
+        Start a project
       </a>
     </div>
   </section>

@@ -57,15 +57,17 @@ const profiles = [
         <p class="text-lg text-gray-500">Real-world examples of communities we scale.</p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {profiles.map(profile => (
-          <div class="bg-white border border-gray-100 rounded-[2.5rem] p-8 flex flex-col items-center text-center hover:shadow-xl transition-all">
-            <div class="w-full aspect-square rounded-2xl overflow-hidden mb-6 border-4 border-gray-50 shadow-inner">
-              <Image src={profile.img} alt={profile.name} width={300} height={300} class="w-full h-full object-contain bg-white" />
+          <article class="overflow-hidden rounded-2xl border border-gray-100 bg-white">
+            <div class="aspect-[4/5] overflow-hidden bg-gray-50">
+              <Image src={profile.img} alt={profile.name} width={400} height={500} class="h-full w-full object-cover object-top" />
             </div>
-            <h3 class="text-xl font-black text-gray-900 mb-1">{profile.name}</h3>
-            <p class="text-primary font-bold uppercase tracking-widest text-[10px]">{profile.desc}</p>
-          </div>
+            <div class="px-4 py-3">
+              <h3 class="text-sm font-semibold text-gray-900">{profile.name}</h3>
+              <p class="mt-1 text-sm text-gray-500">{profile.desc}</p>
+            </div>
+          </article>
         ))}
       </div>
     </div>

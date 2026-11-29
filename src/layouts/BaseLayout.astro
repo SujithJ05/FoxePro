@@ -37,25 +37,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 		<ClientRouter />
 
-		<style is:global define:vars={{ noiseUrl: `url('${base}/assets/noise-transparent.png')` }}>
+		<style is:global>
 			html { scroll-behavior: smooth; }
 			body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
-
-			.grain {
-				position: fixed; top: -50%; left: -50%; width: 200%; height: 200%;
-				background: transparent var(--noiseUrl) repeat;
-				animation: grain 8s steps(10) infinite; opacity: 0.04; pointer-events: none; z-index: 9999;
-			}
-			@keyframes grain {
-				0%, 100% { transform:translate(0, 0); }
-				10% { transform:translate(-5%, -10%); }
-				50% { transform:translate(-15%, 10%); }
-			}
-
-			#shutter {
-				position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-				background: #000; transform: translateY(100%); z-index: 100000; pointer-events: none;
-			}
 
 			.glass-header {
 				transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
@@ -71,35 +55,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         background: rgba(17, 24, 39, 0.8);
         border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       }
-      
-      .tilt-card {
-        transform-style: preserve-3d;
-        perspective: 1000px;
-      }
-
-      .parallax-wrap {
-        overflow: hidden;
-      }
-      .parallax-img {
-        will-change: transform;
-        transform: scale(1.2);
-      }
-
-      .word-hidden {
-        overflow: hidden;
-        display: inline-block;
-        vertical-align: top;
-      }
-
-      .magnetic-btn {
-        will-change: transform;
-      }
 		</style>
 	</head>
 	<body class="bg-white text-gray-800 antialiased dark:bg-gray-950 dark:text-gray-100 transition-colors duration-500 selection:bg-primary selection:text-white">
-		<div id="shutter"></div>
-		<div class="grain"></div>
-
 		<header id="main-header" class="fixed w-full z-50 transition-all duration-500">
 			<nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 transition-all md:px-8">
 				<div class="w-1/4">
@@ -150,10 +108,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 		<slot />
 
-		<footer class="relative overflow-hidden border-t border-white/5 bg-gray-950 pt-16 pb-8 text-white">
-      <canvas id="footer-3d-background" class="absolute inset-0 z-0 opacity-20"></canvas>
-      
-			<div class="relative z-10 mx-auto max-w-7xl px-6 md:px-8">
+		<footer class="border-t border-white/5 bg-gray-950 pt-16 pb-8 text-white">
+			<div class="mx-auto max-w-7xl px-6 md:px-8">
 				<div class="mb-12 grid grid-cols-1 gap-10 md:grid-cols-4">
 					<div class="col-span-1 md:col-span-1">
 						<a href={`${base}/#home`} class="mb-5 inline-block">
@@ -200,17 +156,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 		</footer>
 
 		<script>
-      import * as THREE from 'three';
       import { gsap } from 'gsap';
       import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
       gsap.registerPlugin(ScrollTrigger);
 
       let windowUiBound = false;
-      let footerFrame = 0;
-      let footerRenderer: THREE.WebGLRenderer | null = null;
       const scrollTweens: gsap.core.Tween[] = [];
-      const parallaxTweens: gsap.core.Tween[] = [];
 
       function initThemeToggle() {
         const toggleBtn = document.getElementById('theme-toggle');
@@ -295,117 +247,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         });
       }
 
-      function initMagneticButtons() {
-        document.querySelectorAll<HTMLElement>('.magnetic-btn, .magnetic-link').forEach((btn) => {
-          if (btn.dataset.magnetic) return;
-          btn.dataset.magnetic = 'true';
-          btn.addEventListener('mousemove', (event) => {
-            const e = event as MouseEvent;
-            const rect = btn.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
-            const strength = btn.classList.contains('magnetic-link') ? 0.5 : 0.3;
-            gsap.to(btn, {
-              duration: 0.3,
-              x: x * strength,
-              y: y * strength,
-              ease: "power2.out"
-            });
-          });
-          btn.addEventListener('mouseleave', () => {
-            gsap.to(btn, { duration: 0.3, x: 0, y: 0, ease: "power2.out" });
-          });
-        });
-      }
-
-			function initTilt() {
-				document.querySelectorAll<HTMLElement>('.tilt-card').forEach((card) => {
-          if (card.dataset.tilt) return;
-          card.dataset.tilt = 'true';
-          card.addEventListener('mousemove', (event) => {
-            const e = event as MouseEvent;
-						const rect = card.getBoundingClientRect();
-						const x = e.clientX - rect.left;
-						const y = e.clientY - rect.top;
-						gsap.to(card, {
-							duration: 0.5,
-							rotationY: (x - rect.width / 2) / 30,
-							rotationX: -(y - rect.height / 2) / 30,
-							ease: "power2.out"
-						});
-					});
-          card.addEventListener('mouseleave', () => {
-						gsap.to(card, { duration: 0.5, rotationY: 0, rotationX: 0, ease: "power2.out" });
-					});
-				});
-			}
-
-      function initParallax() {
-        parallaxTweens.forEach((tween) => {
-          tween.scrollTrigger?.kill();
-          tween.kill();
-        });
-        parallaxTweens.length = 0;
-
-        document.querySelectorAll<HTMLElement>('.parallax-wrap').forEach((item) => {
-          const img = item.querySelector('.parallax-img');
-          if (!img) return;
-          parallaxTweens.push(gsap.to(img, {
-            scrollTrigger: {
-              trigger: item,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true
-            },
-            y: "15%",
-            ease: "none"
-          }));
-        });
-      }
-
-      function stopFooter3D() {
-        cancelAnimationFrame(footerFrame);
-        footerRenderer?.dispose();
-        footerRenderer = null;
-      }
-
-      function initFooter3D() {
-        stopFooter3D();
-        if (window.innerWidth < 768) return;
-
-        const canvas = document.getElementById('footer-3d-background');
-        if (!(canvas instanceof HTMLCanvasElement)) return;
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / 400, 0.1, 1000);
-        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-        footerRenderer = renderer;
-        renderer.setSize(window.innerWidth, 400);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        
-        const group = new THREE.Group();
-        const geometry = new THREE.IcosahedronGeometry(1, 0);
-        const material = new THREE.MeshPhongMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.1, wireframe: true });
-        
-        for (let i = 0; i < 5; i++) {
-          const mesh = new THREE.Mesh(geometry, material);
-          mesh.position.set((Math.random()-0.5)*15, (Math.random()-0.5)*5, -5);
-          mesh.rotation.set(Math.random(), Math.random(), Math.random());
-          group.add(mesh);
-        }
-        scene.add(group);
-        scene.add(new THREE.AmbientLight(0xffffff, 1));
-        
-        const animate = () => {
-          footerFrame = requestAnimationFrame(animate);
-          group.rotation.y += 0.001;
-          group.children.forEach((mesh) => {
-            mesh.rotation.x += 0.002;
-          });
-          renderer.render(scene, camera);
-        };
-        animate();
-      }
-
 			      function initNavigation() {
 							document.querySelectorAll<HTMLAnchorElement>('a[href*="#"]').forEach((anchor) => {
                 if (anchor.dataset.navBound) return;
@@ -478,20 +319,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 							bindWindowUi();
               initMobileMenu();
               initScrollTop();
-							initTilt();
-			        initParallax();
-			        initFooter3D();
 							initNavigation();
-			        initMagneticButtons();
 			        initScrollAnimations();
 						});
-			document.addEventListener('astro:before-preparation', () => {
-        stopFooter3D();
-				gsap.to('#shutter', { duration: 0.6, y: '0%', ease: "power4.inOut" });
-			});
-			document.addEventListener('astro:after-preparation', () => {
-				gsap.to('#shutter', { duration: 0.6, y: '-100%', ease: "power4.inOut", delay: 0.2 });
-			});
 		</script>
 	</body>
 </html>

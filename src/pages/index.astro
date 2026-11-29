@@ -35,16 +35,10 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
         </p>
       </div>
 
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-6 md:gap-5">
-        <div class="md:col-span-3 h-full"><ServiceCard {...services[0].data} /></div>
-        <div class="md:col-span-3 h-full"><ServiceCard {...services[1].data} /></div>
-        
-        <div class="md:col-span-2 h-full"><ServiceCard {...services[2].data} /></div>
-        <div class="md:col-span-2 h-full"><ServiceCard {...services[3].data} /></div>
-        <div class="md:col-span-2 h-full"><ServiceCard {...services[4].data} /></div>
-
-        <div class="md:col-span-3 h-full"><ServiceCard {...services[5].data} /></div>
-        <div class="md:col-span-3 h-full"><ServiceCard {...services[6].data} /></div>
+      <div class="grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+        {services.map((service) => (
+          <ServiceCard {...service.data} />
+        ))}
       </div>
     </div>
   </section>
