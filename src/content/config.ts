@@ -10,6 +10,8 @@ const services = defineCollection({
     colorClass: z.string(),
     iconColor: z.string(),
     order: z.number(),
+    // Optional small tag on the home page card, for example "Coming soon".
+    badge: z.string().optional(),
   }),
 });
 

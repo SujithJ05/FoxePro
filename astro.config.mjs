@@ -11,6 +11,9 @@ export default defineConfig({
   ...(site ? { site } : {}),
   base: "/",
   output: "static",
+  redirects: {
+    "/smo-expertise": "/influencer-marketing",
+  },
   vite: {
     plugins: [tailwindcss()],
   },

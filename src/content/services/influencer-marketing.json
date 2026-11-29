@@ -1,0 +1,10 @@
+{
+  "title": "Influencer Marketing",
+  "description": "Creator partnerships that put your brand in front of engaged audiences. Opening soon.",
+  "icon": "ri-megaphone-line",
+  "href": "/influencer-marketing",
+  "colorClass": "bg-orange-50",
+  "iconColor": "text-orange-600",
+  "order": 7,
+  "badge": "Coming soon"
+}
