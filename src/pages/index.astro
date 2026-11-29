@@ -5,7 +5,6 @@ import Stats from '../components/Stats.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import Process from '../components/Process.astro';
 import Marquee from '../components/Marquee.astro';
-import SelectedWork from '../components/SelectedWork.astro';
 import Roadmap from '../components/Roadmap.astro';
 import CreatorCarousel from '../components/CreatorCarousel.astro';
 import FAQ from '../components/FAQ.astro';
@@ -17,7 +16,6 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
 <BaseLayout title="FoxePro | Future of Digital Creativity">
   <Hero />
   <Stats />
-  <SelectedWork />
   <Marquee />
 
   <!-- Bento Grid Services -->
