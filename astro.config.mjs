@@ -2,14 +2,14 @@
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
-// GitHub project pages are served at /FoxePro. foxepro.com is served from the root.
+// Paths in the built HTML are made relative after the build, so the same
+// files load on foxepro.com and on sujithj05.github.io/FoxePro.
 const site = process.env.SITE?.trim().replace(/\/$/, "");
-const projectPages = Boolean(process.env.GITHUB_ACTIONS) && !site?.includes("foxepro.com");
 
 // https://astro.build/config
 export default defineConfig({
   ...(site ? { site } : {}),
-  base: projectPages ? "/FoxePro" : "/",
+  base: "/",
   output: "static",
   vite: {
     plugins: [tailwindcss()],
