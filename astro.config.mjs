@@ -2,13 +2,14 @@
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
-// Custom domains are served from the site root, so there is no /FoxePro prefix.
-// Set SITE to the live origin, for example https://foxepro.com
+// GitHub project pages are served at /FoxePro. foxepro.com is served from the root.
 const site = process.env.SITE?.trim().replace(/\/$/, "");
+const projectPages = Boolean(process.env.GITHUB_ACTIONS) && !site?.includes("foxepro.com");
 
 // https://astro.build/config
 export default defineConfig({
   ...(site ? { site } : {}),
+  base: projectPages ? "/FoxePro" : "/",
   output: "static",
   vite: {
     plugins: [tailwindcss()],
