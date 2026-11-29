@@ -6,8 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "deploy": "astro build && npx @astrojs/github deploy"
+    "check": "astro check",
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.6",
@@ -18,5 +18,9 @@
     "tailwindcss": "^4.1.18",
     "three": "^0.182.0",
     "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/three": "^0.187.0"
   }
 }

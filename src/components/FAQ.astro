@@ -9,8 +9,8 @@ const faqs = [
     answer: "We are currently in our private beta phase. Our full suite of public services is scheduled for rollout soon. Join our waitlist to be the first to know!"
   },
   {
-    question: "How does the waitlist work?",
-    answer: "By joining the waitlist, you get priority access to our creative team, as well as exclusive early-bird pricing that won't be available to the general public."
+    question: "How do I get early access?",
+    answer: "Send a note through the contact form. We'll reply with timing, next steps, and any early-access pricing before it opens to everyone else."
   },
   {
     question: "Are you looking for more creative partners?",
@@ -19,27 +19,29 @@ const faqs = [
 ];
 ---
 
-<section id="faq" class="py-24 bg-white dark:bg-gray-950 transition-colors duration-500">
-  <div class="max-w-4xl mx-auto px-6">
-    <div class="text-center mb-16" data-aos="fade-up">
-      <h2 class="text-3xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">Common Questions</h2>
-      <p class="text-lg text-gray-600 dark:text-gray-400">Everything you need to know about FoxePro.</p>
+<section id="faq" class="bg-white py-16 transition-colors duration-500 md:py-20 dark:bg-gray-950">
+  <div class="mx-auto max-w-3xl px-6">
+    <div class="mb-10 text-center" data-aos="fade-up">
+      <h2 class="mb-3 text-3xl font-bold text-gray-900 md:text-4xl dark:text-white">Common questions</h2>
+      <p class="text-base text-gray-600 md:text-lg dark:text-gray-400">Everything you need to know about FoxePro.</p>
     </div>
 
-    <div class="space-y-4">
+    <div class="space-y-3">
       {faqs.map((faq, index) => (
-        <div class="faq-item border border-gray-100 dark:border-gray-800 rounded-3xl overflow-hidden hover:border-primary/30 transition-colors" data-aos="fade-up" data-aos-delay={index * 100}>
-          <button 
-            class="faq-trigger w-full px-8 py-7 text-left flex justify-between items-center bg-gray-50/30 dark:bg-gray-900/50 hover:bg-gray-50 dark:hover:bg-gray-800 transition-all group"
+        <div class="faq-item overflow-hidden rounded-2xl border border-gray-100 transition-colors hover:border-primary/30 dark:border-gray-800" data-aos="fade-up" data-aos-delay={index * 100}>
+          <button
+            type="button"
+            aria-expanded="false"
+            class="faq-trigger group flex w-full items-center justify-between bg-gray-50/40 px-5 py-4 text-left transition-all hover:bg-gray-50 dark:bg-gray-900/50 dark:hover:bg-gray-800"
           >
-            <span class="text-xl font-black text-gray-800 dark:text-gray-200 tracking-tight">{faq.question}</span>
-            <div class="w-10 h-10 rounded-full bg-white dark:bg-gray-800 flex items-center justify-center shadow-sm group-hover:bg-primary group-hover:text-white transition-all duration-300">
-              <i class="ri-add-line text-xl transition-transform duration-500"></i>
+            <span class="pr-4 text-base font-semibold tracking-tight text-gray-800 dark:text-gray-200">{faq.question}</span>
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white shadow-sm transition-all duration-300 group-hover:bg-primary group-hover:text-white dark:bg-gray-800">
+              <i class="ri-add-line text-lg transition-transform duration-500"></i>
             </div>
           </button>
           <div class="faq-content h-0 overflow-hidden bg-white dark:bg-gray-900">
-            <div class="px-8 pb-8 pt-2">
-              <p class="text-gray-500 dark:text-gray-400 leading-relaxed text-lg font-medium">{faq.answer}</p>
+            <div class="px-5 pt-1 pb-5">
+              <p class="text-sm font-medium leading-relaxed text-gray-500 md:text-base dark:text-gray-400">{faq.answer}</p>
             </div>
           </div>
         </div>
@@ -52,38 +54,43 @@ const faqs = [
   import { gsap } from 'gsap';
 
   function initFAQ() {
-    const triggers = document.querySelectorAll('.faq-trigger');
-    
-    triggers.forEach(trigger => {
-      trigger.addEventListener('click', () => {
-        const item = trigger.closest('.faq-item');
-        const content = item.querySelector('.faq-content');
-        const icon = trigger.querySelector('i');
-        const isOpen = item.classList.contains('active');
+    const triggers = document.querySelectorAll<HTMLElement>('.faq-trigger');
 
-        // Close others
-        document.querySelectorAll('.faq-item.active').forEach(otherItem => {
-          if (otherItem !== item) {
-            const otherContent = otherItem.querySelector('.faq-content');
-            const otherIcon = otherItem.querySelector('i');
-            gsap.to(otherContent, { height: 0, duration: 0.5, ease: "power4.inOut" });
-            otherIcon.classList.remove('rotate-45');
-            otherItem.classList.remove('active');
-          }
+    triggers.forEach((trigger) => {
+      if (trigger.dataset.bound) return;
+      trigger.dataset.bound = 'true';
+
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest<HTMLElement>('.faq-item');
+        const content = item?.querySelector<HTMLElement>('.faq-content');
+        const icon = trigger.querySelector('i');
+        if (!item || !content || !icon) return;
+
+        const isOpen = item.classList.contains('active');
+        trigger.setAttribute('aria-expanded', String(!isOpen));
+
+        document.querySelectorAll<HTMLElement>('.faq-item.active').forEach((otherItem) => {
+          if (otherItem === item) return;
+          const otherContent = otherItem.querySelector('.faq-content');
+          const otherIcon = otherItem.querySelector('i');
+          if (otherContent) gsap.to(otherContent, { height: 0, duration: 0.5, ease: "power4.inOut" });
+          otherIcon?.classList.remove('rotate-45');
+          otherItem.classList.remove('active');
+          otherItem.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
         });
 
-        // Toggle current
         if (isOpen) {
           gsap.to(content, { height: 0, duration: 0.5, ease: "power4.inOut" });
           icon.classList.remove('rotate-45');
           item.classList.remove('active');
-        } else {
-          gsap.set(content, { height: 'auto' });
-          const fullHeight = content.offsetHeight;
-          gsap.fromTo(content, { height: 0 }, { height: fullHeight, duration: 0.5, ease: "power4.out" });
-          icon.classList.add('rotate-45');
-          item.classList.add('active');
+          return;
         }
+
+        gsap.set(content, { height: 'auto' });
+        const fullHeight = content.offsetHeight;
+        gsap.fromTo(content, { height: 0 }, { height: fullHeight, duration: 0.5, ease: "power4.out" });
+        icon.classList.add('rotate-45');
+        item.classList.add('active');
       });
     });
   }

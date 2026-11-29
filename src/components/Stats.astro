@@ -7,16 +7,16 @@ const stats = [
 ];
 ---
 
-<section class="py-12 border-y border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 transition-colors duration-500 overflow-hidden">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<section class="overflow-hidden border-y border-gray-100 bg-white py-8 transition-colors duration-500 md:py-10 dark:border-gray-800 dark:bg-gray-950">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-8">
       {stats.map((stat, index) => (
-        <div class="text-center group" data-aos="fade-up" data-aos-delay={index * 100}>
-          <h3 class="text-4xl md:text-6xl font-black text-gray-900 dark:text-white mb-2 group-hover:text-primary transition-colors cursor-default flex items-center justify-center">
+        <div class="group text-center" data-aos="fade-up" data-aos-delay={index * 100}>
+          <h3 class="mb-1 flex cursor-default items-center justify-center text-3xl font-bold text-gray-900 transition-colors group-hover:text-primary md:text-4xl dark:text-white">
             <span class="stat-value" data-value={stat.value.replace(/[^0-9]/g, '')}>0</span>
             <span class="text-primary">{stat.value.replace(/[0-9]/g, '')}</span>
           </h3>
-          <p class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">
+          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-gray-500 transition-colors group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white">
             {stat.label}
           </p>
         </div>

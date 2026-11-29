@@ -5,28 +5,26 @@ import { getCollection } from 'astro:content';
 const creators = (await getCollection('creators')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<section id="creators" class="py-24 bg-white dark:bg-gray-950 overflow-hidden transition-colors duration-500">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="text-center mb-16" data-aos="fade-up">
-      <h2 class="text-3xl md:text-5xl font-black text-gray-900 dark:text-white mb-4">Meet Our Creators</h2>
-      <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">The talented team behind our exceptional creative services.</p>
+<section id="creators" class="overflow-hidden bg-white py-16 transition-colors duration-500 md:py-20 dark:bg-gray-950">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="mb-10 text-center" data-aos="fade-up">
+      <h2 class="mb-3 text-3xl font-bold text-gray-900 md:text-4xl dark:text-white">Meet our creators</h2>
+      <p class="mx-auto max-w-2xl text-base text-gray-600 md:text-lg dark:text-gray-400">The talented team behind our exceptional creative services.</p>
     </div>
     
-    <div class="relative group">
-      <!-- Navigation Buttons -->
-      <button id="prev-creator" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:-translate-x-12 z-10 w-12 h-12 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-full shadow-xl flex items-center justify-center text-gray-800 dark:text-white hover:bg-primary hover:text-white transition-all duration-300 opacity-0 group-hover:opacity-100 disabled:opacity-0 cursor-pointer">
-        <i class="ri-arrow-left-line text-xl"></i>
+    <div class="group relative">
+      <button id="prev-creator" aria-label="Previous creator" class="absolute top-1/2 left-0 z-10 flex h-10 w-10 -translate-x-1 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-gray-100 bg-white text-gray-800 shadow-lg transition-all duration-300 hover:bg-primary hover:text-white md:-translate-x-5 md:opacity-0 md:group-hover:opacity-100 dark:border-gray-700 dark:bg-gray-800 dark:text-white">
+        <i class="ri-arrow-left-line text-lg"></i>
       </button>
       
-      <button id="next-creator" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-12 z-10 w-12 h-12 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-full shadow-xl flex items-center justify-center text-gray-800 dark:text-white hover:bg-primary hover:text-white transition-all duration-300 opacity-0 group-hover:opacity-100 disabled:opacity-0 cursor-pointer">
-        <i class="ri-arrow-right-line text-xl"></i>
+      <button id="next-creator" aria-label="Next creator" class="absolute top-1/2 right-0 z-10 flex h-10 w-10 translate-x-1 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-gray-100 bg-white text-gray-800 shadow-lg transition-all duration-300 hover:bg-primary hover:text-white md:translate-x-5 md:opacity-0 md:group-hover:opacity-100 dark:border-gray-700 dark:bg-gray-800 dark:text-white">
+        <i class="ri-arrow-right-line text-lg"></i>
       </button>
 
-      <!-- Slider Track -->
-      <div id="creators-track" class="flex gap-6 overflow-x-auto pb-12 snap-x snap-mandatory scroll-smooth" style="scrollbar-width: none; -ms-overflow-style: none;">
+      <div id="creators-track" class="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-8" style="scrollbar-width: none; -ms-overflow-style: none;">
         {creators.map((creator, index) => (
-          <div class="min-w-[260px] md:min-w-[300px] snap-center bg-white dark:bg-gray-900 shadow-sm rounded-[2rem] overflow-hidden creator-card tilt-card border border-gray-100 dark:border-gray-800 hover:shadow-2xl transition-all duration-500 flex flex-col" data-aos="fade-up" data-aos-delay={index * 100}>
-            <div class="h-64 md:h-72 overflow-hidden relative group/image">
+          <div class="creator-card tilt-card flex min-w-[240px] snap-center flex-col overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm transition-all duration-500 hover:shadow-xl md:min-w-[260px] dark:border-gray-800 dark:bg-gray-900" data-aos="fade-up" data-aos-delay={index * 100}>
+            <div class="group/image relative h-56 overflow-hidden">
               <div class="absolute inset-0 bg-primary/20 mix-blend-overlay opacity-0 group-hover/image:opacity-100 transition-opacity duration-500 z-10"></div>
               <Image 
                 src={creator.data.image} 
@@ -36,10 +34,10 @@ const creators = (await getCollection('creators')).sort((a, b) => a.data.order -
                 class="w-full h-full object-cover object-top transform group-hover/image:scale-110 transition-transform duration-700"
               />
             </div>
-            <div class="p-6 md:p-8 flex-grow bg-white dark:bg-gray-900 relative z-20">
-              <h3 class="text-lg md:text-xl font-black text-gray-900 dark:text-white">{creator.data.name}</h3>
-              <p class="text-primary font-bold mb-3 text-[9px] md:text-[10px] uppercase tracking-[0.2em]">{creator.data.role}</p>
-              <p class="text-gray-500 dark:text-gray-400 italic leading-relaxed text-xs md:text-sm font-medium">"{creator.data.quote}"</p>
+            <div class="relative z-20 flex-grow bg-white p-5 dark:bg-gray-900">
+              <h3 class="text-base font-bold text-gray-900 dark:text-white">{creator.data.name}</h3>
+              <p class="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">{creator.data.role}</p>
+              <p class="text-sm font-medium leading-relaxed text-gray-500 italic dark:text-gray-400">"{creator.data.quote}"</p>
             </div>
           </div>
         ))}

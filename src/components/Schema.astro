@@ -1,47 +1,37 @@
 ---
+const siteUrl = Astro.site?.href ?? new URL(import.meta.env.BASE_URL, Astro.url).href;
+const image = new URL("assets/FoxePro_Logo.jpeg", siteUrl).href;
+
 const schema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-    "name": "FoxePro",
-    "image": `${import.meta.env.BASE_URL.replace(/\/$/, '')}/assets/FoxePro_Logo.jpeg`,
-    "description": "Creative Services Agency specializing in Video Editing, Graphic Design, and Script Writing.",
-  "@id": "",
-      "url": Astro.site ? Astro.site.href : "https://fozepro.netlify.app/",  "telephone": "+91 6309067564",
-  "address": {
+  name: "FoxePro",
+  image,
+  description: "Creative services agency specializing in video editing, graphic design, and script writing.",
+  url: siteUrl,
+  telephone: "+91 6309067564",
+  email: "raghu.ramisetty9@gmail.com",
+  address: {
     "@type": "PostalAddress",
-    "streetAddress": "",
-    "addressLocality": "Hyderabad",
-    "addressRegion": "Telangana",
-    "postalCode": "",
-    "addressCountry": "IN"
+    addressLocality: "Hyderabad",
+    addressRegion: "Telangana",
+    addressCountry: "IN",
   },
-  "geo": {
+  geo: {
     "@type": "GeoCoordinates",
-    "latitude": 17.3850,
-    "longitude": 78.4867
+    latitude: 17.385,
+    longitude: 78.4867,
   },
-  "openingHoursSpecification": {
+  openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday"
-    ],
-    "opens": "09:00",
-    "closes": "18:00"
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "09:00",
+    closes: "18:00",
   },
-  "founders": [
-    {
-      "@type": "Person",
-      "name": "Ramisetty RaghuRam"
-    },
-    {
-      "@type": "Person",
-      "name": "Sravan"
-    }
-  ]
+  founders: [
+    { "@type": "Person", name: "Ramisetty RaghuRam" },
+    { "@type": "Person", name: "Sravan" },
+  ],
 };
 ---
 

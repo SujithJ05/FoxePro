@@ -1,46 +1,21 @@
-# Astro Starter Kit: Basics
+# FoxePro
+
+Marketing site for FoxePro, built with Astro and Tailwind CSS. It is a static site, so it deploys to the root of a custom domain.
+
+## Commands
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev
+npm run check
+npm run build
+npm run preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Custom domain
 
-## 🚀 Project Structure
+1. Set `SITE` to the live origin, with no trailing slash. Locally that goes in `.env`. On GitHub, add a repository variable named `SITE`, for example `https://yourdomain.com`.
+2. Add `public/CNAME` containing only the domain if you deploy with GitHub Pages.
+3. Point the domain's DNS at the host, then push the `master` branch. The GitHub Action builds and publishes the site.
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Optional: set `PUBLIC_FORMSPREE_ID` to send the contact form through Formspree. Without it, the form opens the visitor's email app.

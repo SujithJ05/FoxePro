@@ -1,27 +1,28 @@
 ---
 ---
-<section id="home" class="min-h-screen flex items-center pt-16 relative bg-gradient-to-br from-blue-50 to-white dark:from-gray-950 dark:to-gray-900 overflow-hidden transition-colors duration-500">
-  <div id="hero-placeholder" class="absolute inset-0 z-0 bg-gradient-to-br from-blue-100/50 via-white to-blue-50/50 dark:from-blue-900/20 dark:via-gray-950 dark:to-gray-900 transition-colors duration-500"></div>
+<section id="home" class="relative flex min-h-[100svh] items-center overflow-hidden bg-gradient-to-br from-blue-50 to-white pt-24 pb-16 transition-colors duration-500 dark:from-gray-950 dark:to-gray-900">
+  <div id="hero-placeholder" class="absolute inset-0 z-0 bg-gradient-to-br from-blue-100/50 via-white to-blue-50/50 transition-colors duration-500 dark:from-blue-900/20 dark:via-gray-950 dark:to-gray-900"></div>
   <canvas id="hero-3d-background" class="absolute inset-0 z-10 opacity-0 transition-opacity duration-1000"></canvas>
   
-  <div class="w-full max-w-7xl mx-auto px-6 py-20 relative z-20">
-    <div class="w-full md:w-2/3">
-      
-      <h1 id="hero-title" class="text-5xl md:text-8xl font-black leading-[1] mb-10 text-gray-900 dark:text-white tracking-tighter transition-colors duration-500">
-        <!-- Text will be split by JS -->
+  <div class="relative z-20 mx-auto w-full max-w-7xl px-6">
+    <div class="w-full max-w-3xl">
+      <p class="reveal-hero-step mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
+        Creative studio · Hyderabad
+      </p>
+      <h1 id="hero-title" class="mb-5 text-4xl font-black leading-[1.08] tracking-tight text-gray-900 transition-colors duration-500 sm:text-5xl lg:text-6xl dark:text-white">
         Empowering Your Creativity, Amplifying Your Brand
       </h1>
 
-      <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-400 mb-12 leading-relaxed font-medium max-w-2xl reveal-hero-step transition-colors duration-500">
+      <p class="reveal-hero-step mb-8 max-w-xl text-base font-medium leading-relaxed text-gray-600 transition-colors duration-500 md:text-lg dark:text-gray-400">
         Bringing your vision to life with elite expertise in Script Writing, Graphic Designing, and Video Editing.
       </p>
 
-      <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6 reveal-hero-step">
-        <a href={`${import.meta.env.BASE_URL}#contact`} class="magnetic-btn inline-block bg-primary text-white px-12 py-5 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-blue-700 transition-all shadow-xl shadow-primary/25 text-center">
-          Get in Touch
+      <div class="reveal-hero-step flex flex-col gap-3 sm:flex-row">
+        <a href={`${import.meta.env.BASE_URL}#contact`} class="magnetic-btn inline-block rounded-xl bg-primary px-6 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-all hover:bg-blue-700">
+          Get in touch
         </a>
-        <a href={`${import.meta.env.BASE_URL}#services`} class="magnetic-btn inline-block bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700 px-12 py-5 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-gray-50 dark:hover:bg-gray-700 transition-all text-center">
-          Our Vision
+        <a href={`${import.meta.env.BASE_URL}#services`} class="magnetic-btn inline-block rounded-xl border border-gray-200 bg-white px-6 py-3 text-center text-sm font-semibold text-gray-900 transition-all hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700">
+          Explore services
         </a>
       </div>
     </div>
@@ -32,7 +33,10 @@
   import * as THREE from 'three';
   import { gsap } from 'gsap';
 
-  function splitTextIntoWords(elementId) {
+  let heroFrame = 0;
+  let heroRenderer: THREE.WebGLRenderer | null = null;
+
+  function splitTextIntoWords(elementId: string) {
     const el = document.getElementById(elementId);
     if (!el || el.getAttribute('data-split')) return;
     const text = el.innerText;
@@ -41,11 +45,17 @@
     el.setAttribute('data-split', 'true');
   }
 
+  function stopHero() {
+    cancelAnimationFrame(heroFrame);
+    heroRenderer?.dispose();
+    heroRenderer = null;
+  }
+
   function initHero() {
     splitTextIntoWords('hero-title');
-    
+
     const canvas = document.getElementById('hero-3d-background');
-    if (!canvas) return;
+    if (!(canvas instanceof HTMLCanvasElement)) return;
 
     if (canvas.getAttribute('data-initialized')) {
       canvas.classList.remove('opacity-0');
@@ -57,7 +67,9 @@
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    stopHero();
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    heroRenderer = renderer;
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
@@ -116,7 +128,9 @@
       primitives.add(mesh);
     });
 
-    scene.add(new THREE.PointLight(0xffffff, 1).set(5,5,5));
+    const keyLight = new THREE.PointLight(0xffffff, 1);
+    keyLight.position.set(5, 5, 5);
+    scene.add(keyLight);
     scene.add(new THREE.AmbientLight(0xffffff, 0.8));
     const group = new THREE.Group();
     group.add(particles); group.add(primitives);
@@ -124,16 +138,21 @@
     camera.position.z = 5;
 
     const animate = () => {
-      requestAnimationFrame(animate);
-      group.rotation.y += 0.0003;
-      primitives.children.forEach(p => { p.rotation.x += 0.005; p.rotation.y += 0.005; });
-      gsap.to(group.rotation, { duration: 2, x: -mouse.y * 0.1, y: group.rotation.y + (-mouse.x * 0.1) });
+      heroFrame = requestAnimationFrame(animate);
+      const targetX = -mouse.y * 0.1;
+      const targetY = mouse.x * 0.15;
+      group.rotation.x += (targetX - group.rotation.x) * 0.05;
+      group.rotation.y += 0.0003 + (targetY - group.rotation.y) * 0.02;
+      primitives.children.forEach((child) => {
+        child.rotation.x += 0.005;
+        child.rotation.y += 0.005;
+      });
       renderer.render(scene, camera);
     };
     animate();
 
     canvas.classList.remove('opacity-0');
-    document.getElementById('hero-placeholder').classList.add('opacity-0');
+    document.getElementById('hero-placeholder')?.classList.add('opacity-0');
   }
 
   function revealHero() {
@@ -150,4 +169,5 @@
     initHero();
     revealHero();
   });
+  document.addEventListener('astro:before-swap', stopHero);
 </script>
