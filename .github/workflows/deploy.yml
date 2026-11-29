@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [ master ]
+    branches: [ main ]
   workflow_dispatch:
 
 permissions:
@@ -18,7 +18,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      SITE: ${{ vars.SITE }}
+      SITE: ${{ vars.SITE || 'https://foxepro.com' }}
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v4
