@@ -1,0 +1,22 @@
+---
+import type { Campaign } from '../lib/campaigns';
+import CampaignCard from './CampaignCard.astro';
+
+interface Props {
+  campaigns: Campaign[];
+}
+
+const { campaigns } = Astro.props;
+---
+
+{campaigns.length > 0 && (
+  <ul class="grid gap-5" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));">
+    {campaigns.map((campaign) => (
+      <li class="flex">
+        <div class="w-full">
+          <CampaignCard campaign={campaign} index={Number(campaign.number) - 1} />
+        </div>
+      </li>
+    ))}
+  </ul>
+)}

@@ -1,0 +1,110 @@
+---
+/**
+ * Instagram profile cards. Pass handles listed in src/data/instagram.json.
+ * Name, follower count and picture appear once the data exists for that profile.
+ * Nothing is invented: missing data is simply left out and the card still works.
+ */
+import { getInstagramProfile } from '../lib/instagram';
+import WorkHeader from './WorkHeader.astro';
+
+interface Item {
+  handle: string;
+  /** Small caption above the name. Defaults to "Instagram". */
+  label?: string;
+  description?: string;
+}
+
+interface Props {
+  profiles: Array<string | Item>;
+  heading?: string;
+  intro?: string;
+  /** Overrides the automatic "3 profiles" count. */
+  count?: string;
+}
+
+const { profiles, heading, intro, count } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const cards = profiles.map((item) => {
+  const { handle, label, description } = typeof item === 'string' ? ({ handle: item } as Item) : item;
+  const profile = getInstagramProfile(handle);
+  const title = profile.name ?? `@${profile.handle}`;
+  const updated = profile.updatedAt
+    ? new Date(profile.updatedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+    : undefined;
+  return { ...profile, label, description, title, updated };
+});
+---
+
+{cards.length > 0 && (
+  <div class="profile-cards">
+    {heading && <WorkHeader title={heading} intro={intro} count={count ?? `${cards.length} ${cards.length === 1 ? 'profile' : 'profiles'}`} />}
+
+    <ul class="grid gap-5" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));">
+      {cards.map((card) => (
+        <li class="flex">
+          <a
+            href={card.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Visit ${card.name ? `${card.name} (@${card.handle})` : `@${card.handle}`} on Instagram, opens in a new tab`}
+            class="group flex w-full flex-col rounded-2xl border border-gray-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:border-gray-800 dark:bg-gray-900"
+          >
+            <div class="flex items-center gap-4">
+              <span class="insta-ring shrink-0 rounded-full p-[3px]">
+                {card.avatar ? (
+                  <img
+                    src={`${base}${card.avatar}`}
+                    alt={`${card.title} profile picture`}
+                    width="64"
+                    height="64"
+                    loading="lazy"
+                    decoding="async"
+                    class="block h-16 w-16 rounded-full border-2 border-white bg-gray-100 object-cover dark:border-gray-900"
+                  />
+                ) : (
+                  <span class="flex h-16 w-16 items-center justify-center rounded-full border-2 border-white bg-gray-100 text-2xl font-black uppercase text-gray-400 dark:border-gray-900 dark:bg-gray-800" aria-hidden="true">
+                    {card.handle.replace(/[^a-z0-9]/gi, '').charAt(0) || '@'}
+                  </span>
+                )}
+              </span>
+              <div class="min-w-0">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">{card.label ?? 'Instagram'}</p>
+                {card.name && <h3 class="mt-1 break-words text-base font-semibold leading-snug text-gray-900 dark:text-white">{card.name}</h3>}
+              </div>
+            </div>
+
+            {card.name ? (
+              <p class="mt-3 break-all text-sm text-gray-500 dark:text-gray-400">@{card.handle}</p>
+            ) : (
+              <h3 class="mt-4 break-all text-lg font-semibold leading-snug text-gray-900 dark:text-white">@{card.handle}</h3>
+            )}
+
+            {card.description && <p class="mt-4 text-sm leading-relaxed text-gray-500 dark:text-gray-400">{card.description}</p>}
+
+            {card.followersLabel && (
+              <p class="mt-4 flex items-baseline gap-1.5" title={card.updated ? `Follower count as of ${card.updated}` : undefined}>
+                <i class="ri-group-line self-center text-primary"></i>
+                <span class="text-lg font-bold text-gray-900 dark:text-white">{card.followersLabel}</span>
+                <span class="text-sm text-gray-500 dark:text-gray-400">followers</span>
+              </p>
+            )}
+
+            <div class="mt-auto pt-5">
+              <div class="flex items-center justify-between border-t border-gray-100 pt-3 text-sm font-semibold text-gray-900 dark:border-gray-800 dark:text-white">
+                <span class="flex items-center gap-2"><i class="ri-instagram-line text-primary"></i>Visit on Instagram</span>
+                <i class="ri-arrow-right-up-line text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              </div>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+
+<style>
+  .insta-ring {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  }
+</style>

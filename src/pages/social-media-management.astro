@@ -1,48 +1,25 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ServiceHero from '../components/ServiceHero.astro';
-import SampleGallery from '../components/SampleGallery.astro';
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+import ProfileCards from '../components/ProfileCards.astro';
+
+// Handles come from src/data/instagram.json, which also holds the follower data.
+const managedProfiles = ['mencyclopediaofficial', 'mens__fashion_vibes', '_funtastic.official_'];
+const chips = [
+  { icon: 'ri-calendar-todo-line', label: 'Content calendars' },
+  { icon: 'ri-chat-voice-line', label: 'Community care' },
+  { icon: 'ri-bar-chart-2-line', label: 'Weekly analytics' },
+  { icon: 'ri-user-heart-line', label: 'Influencer sync' },
+];
 ---
 
-<BaseLayout title="Social Media | FoxePro">
-  <ServiceHero 
-    badge="Community First"
-    title="Social Media Management"
-    subtitle="End-to-end community management designed to scale your brand's voice and engagement organically."
-  />
-
-  <section class="service-page py-20 bg-white dark:bg-gray-950 transition-colors duration-500">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-24 items-center">
-        <div>
-          <h2 class="text-3xl md:text-5xl font-black text-gray-900 mb-6">Organic Velocity</h2>
-          <p class="text-lg text-gray-600 leading-relaxed font-medium mb-10">
-            We handle the daily complexity of content creation, scheduling, and community engagement so you can focus on building your core business.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {[
-              { i: "ri-calendar-todo-fill", t: "Content Calendars", c: "bg-blue-50" },
-              { i: "ri-chat-voice-fill", t: "Community Care", c: "bg-purple-50" },
-              { i: "ri-bar-chart-2-fill", t: "Weekly Analytics", c: "bg-rose-50" },
-              { i: "ri-user-heart-fill", t: "Influencer Sync", c: "bg-orange-50" }
-            ].map(item => (
-              <div class={`p-6 ${item.c} rounded-2xl flex items-center space-x-4`}>
-                <i class={`${item.i} text-xl text-gray-900`}></i>
-                <span class="font-bold text-gray-900 text-sm">{item.t}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div class="bg-gray-50 rounded-[3rem] border border-gray-100 p-10 text-center">
-          <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6 text-primary">
-            <i class="ri-discuss-line text-3xl"></i>
-          </div>
-          <h3 class="text-2xl font-black text-gray-900 mb-4">Voice Synchronization</h3>
-          <p class="text-gray-500 font-medium">We mirror your brand's unique personality across every comment, post, and direct message.</p>
-        </div>
-      </div>
-
-      <SampleGallery service="social-media-management" heading="Managed profiles" intro="Real-world examples of communities we scale." aspect="portrait" />
-    </div>
-  </section>
-</BaseLayout>
+<ServiceLayout
+  title="Social Media | FoxePro"
+  badge="Community First"
+  heading="Social Media Management"
+  subtitle="End-to-end community management designed to scale your brand's voice and engagement organically."
+  chips={chips}
+  ctaHeading="Want your page to grow like these?"
+  current="/social-media-management"
+>
+  <ProfileCards heading="Managed profiles" intro="Real communities we manage. Tap a card to visit the page." profiles={managedProfiles} />
+</ServiceLayout>

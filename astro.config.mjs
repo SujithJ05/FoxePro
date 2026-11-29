@@ -13,6 +13,7 @@ export default defineConfig({
   output: "static",
   redirects: {
     "/smo-expertise": "/influencer-marketing",
+    "/google-ads-management": "/performance-marketing",
   },
   vite: {
     plugins: [tailwindcss()],

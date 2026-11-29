@@ -1,0 +1,33 @@
+---
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+import WorkHeader from '../components/WorkHeader.astro';
+import CampaignGrid from '../components/CampaignGrid.astro';
+import { getCampaigns } from '../lib/campaigns';
+
+const campaigns = await getCampaigns();
+const chips = [
+  { icon: 'ri-line-chart-line', label: 'ROI maximization' },
+  { icon: 'ri-search-eye-line', label: 'Keyword precision' },
+  { icon: 'ri-layout-4-line', label: 'Landing page sync' },
+  { icon: 'ri-user-star-line', label: 'Influencer campaigns' },
+];
+---
+
+<ServiceLayout
+  title="Performance Marketing | FoxePro"
+  badge="Growth Focused"
+  heading="Performance Marketing"
+  subtitle="Google Ads and influencer campaigns designed to reach the right audience and turn that attention into customers."
+  chips={chips}
+  ctaHeading="Want a campaign like these?"
+  current="/performance-marketing"
+>
+  <div id="campaigns" class="scroll-mt-24">
+    <WorkHeader
+      title="Selected campaigns"
+      intro="Open a campaign to see the creators, videos, and details behind it."
+      count={campaigns.length ? `${campaigns.length} ${campaigns.length === 1 ? 'campaign' : 'campaigns'}` : undefined}
+    />
+    <CampaignGrid campaigns={campaigns} />
+  </div>
+</ServiceLayout>

@@ -26,4 +26,20 @@ const creators = defineCollection({
   }),
 });
 
-export const collections = { services, creators };
+// One file per campaign in src/content/campaigns/. Videos are picked up from
+// public/samples/performance-marketing/<file name>/. Profiles are handles from src/data/instagram.json.
+const campaigns = defineCollection({
+  type: 'data',
+  schema: z.object({
+    title: z.string(),
+    brand: z.string().optional(),
+    format: z.string().default('Creator campaign'),
+    summary: z.string(),
+    order: z.number(),
+    profiles: z.array(z.string()).default([]),
+    // Only add real, verified results here. Leave empty to hide the block.
+    highlights: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+  }),
+});
+
+export const collections = { services, creators, campaigns };
