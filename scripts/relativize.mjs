@@ -20,3 +20,16 @@ for (const file of pages(dist)) {
   const html = fs.readFileSync(file, "utf8").replace(attrs, `$1="${prefix}`);
   fs.writeFileSync(file, html);
 }
+
+const astroDir = path.join(dist, "_astro");
+if (fs.existsSync(astroDir)) {
+  for (const name of fs.readdirSync(astroDir)) {
+    if (!name.endsWith(".css")) continue;
+    const file = path.join(astroDir, name);
+    const css = fs.readFileSync(file, "utf8")
+      .replaceAll("url(/_astro/", "url(./")
+      .replaceAll('url("/_astro/', 'url("./')
+      .replaceAll("url('/_astro/", "url('./");
+    fs.writeFileSync(file, css);
+  }
+}
